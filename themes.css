@@ -1,0 +1,30 @@
+/* Theme-specific overrides beyond CSS variables */
+
+[data-theme="dark"] .card {
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .card {
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="light"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Status row highlighting */
+.row-overdue td:first-child {
+  border-left: 3px solid var(--color-overdue);
+}
+
+.row-due-soon td:first-child {
+  border-left: 3px solid var(--color-due-soon);
+}
+
+.row-done td:first-child {
+  border-left: 3px solid var(--color-done);
+}

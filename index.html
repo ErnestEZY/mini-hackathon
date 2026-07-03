@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Life Hub</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <div class="sidebar__logo-icon">📚</div>
+        <span class="sidebar__logo-text">Life Hub</span>
+      </div>
+      <nav class="sidebar__nav" id="sidebar-nav">
+        <a href="#dashboard" class="nav-link active" data-section="dashboard">
+          <span class="nav-link__icon">🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#classes" class="nav-link" data-section="classes">
+          <span class="nav-link__icon">📅</span>
+          <span>Classes</span>
+        </a>
+        <a href="#assignments" class="nav-link" data-section="assignments">
+          <span class="nav-link__icon">📝</span>
+          <span>Assignments</span>
+        </a>
+        <a href="#study-plan" class="nav-link" data-section="study-plan">
+          <span class="nav-link__icon">📖</span>
+          <span>Study Plan</span>
+        </a>
+        <a href="#resources" class="nav-link" data-section="resources">
+          <span class="nav-link__icon">📁</span>
+          <span>Resources</span>
+        </a>
+        <a href="#groups" class="nav-link" data-section="groups">
+          <span class="nav-link__icon">👥</span>
+          <span>Groups</span>
+        </a>
+        <a href="#grades" class="nav-link" data-section="grades">
+          <span class="nav-link__icon">📊</span>
+          <span>Grades</span>
+        </a>
+        <a href="#activity" class="nav-link" data-section="activity">
+          <span class="nav-link__icon">🔔</span>
+          <span>Activity</span>
+        </a>
+      </nav>
+      <div class="sidebar__footer">
+        <a href="#settings" class="nav-link" data-section="settings">
+          <span class="nav-link__icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <header class="header">
+      <div class="header__left">
+        <h1 class="header__title" id="page-title">Dashboard</h1>
+        <div class="week-picker" id="week-picker">
+          <button class="btn btn--icon btn--sm" id="week-prev" aria-label="Previous week">◀</button>
+          <span class="week-picker__label" id="week-label">This Week</span>
+          <button class="btn btn--icon btn--sm" id="week-next" aria-label="Next week">▶</button>
+          <button class="btn btn--secondary btn--sm" id="week-today">Today</button>
+        </div>
+      </div>
+      <div class="header__right">
+        <button class="btn btn--icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <div class="user-badge" id="user-switcher">
+          <div class="user-avatar" id="user-avatar">AY</div>
+          <select class="form-control" id="user-select" style="border:none;background:transparent;padding:0;min-width:100px;">
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-dashboard" class="section active">
+        <div id="dashboard-content"></div>
+      </section>
+
+      <section id="section-classes" class="section">
+        <div id="classes-content"></div>
+      </section>
+
+      <section id="section-assignments" class="section">
+        <div id="assignments-content"></div>
+      </section>
+
+      <section id="section-study-plan" class="section">
+        <div id="study-plan-content"></div>
+      </section>
+
+      <section id="section-resources" class="section">
+        <div id="resources-content"></div>
+      </section>
+
+      <section id="section-groups" class="section">
+        <div id="groups-content"></div>
+      </section>
+
+      <section id="section-grades" class="section">
+        <div id="grades-content"></div>
+      </section>
+
+      <section id="section-activity" class="section">
+        <div id="activity-content"></div>
+      </section>
+
+      <section id="section-settings" class="section">
+        <div id="settings-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <div id="modal-root"></div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/classes.js"></script>
+  <script src="js/assignments.js"></script>
+  <script src="js/study-plan.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/groups.js"></script>
+  <script src="js/grades.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

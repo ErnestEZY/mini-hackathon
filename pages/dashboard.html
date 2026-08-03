@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Dashboard</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page-dashboard">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header">
+      <div class="page-header__row">
+        <h2 class="page-header__title" id="dashboard-greeting">Welcome back</h2>
+        <p class="page-header__stats" id="dashboard-week"></p>
+      </div>
+      <p class="page-header__stats">Your survival HQ — track progress, badges, and profile settings.</p>
+    </div>
+
+    <section class="landing-profile card" id="rewards-panel" aria-labelledby="rewards-heading">
+      <h2 class="visually-hidden" id="rewards-heading">Your survival progress</h2>
+    </section>
+
+    <section class="landing-profile card" id="profile-section" aria-labelledby="profile-heading">
+      <div class="landing-profile__header">
+        <div>
+          <h2 class="landing-section__title landing-section__title--inset" id="profile-heading">Make it yours</h2>
+          <p class="landing-profile__sub">Update your name and avatar — shown in the sidebar across the app.</p>
+        </div>
+        <div class="profile-chip" id="profile-chip" hidden>
+          <span class="profile-chip__avatar" id="chip-avatar">🎓</span>
+          <span class="profile-chip__name" id="chip-name">Alex</span>
+          <button type="button" class="profile-chip__edit" id="edit-profile-btn">Edit</button>
+        </div>
+      </div>
+
+      <form class="setup-form" id="setup-form">
+        <div class="setup-form__row">
+          <label class="setup-form__label">
+            <span class="setup-form__title">Your name</span>
+            <input type="text" id="setup-name" placeholder="e.g. Alex Mercer">
+          </label>
+          <label class="setup-form__label">
+            <span class="setup-form__title">Major / course</span>
+            <input type="text" id="setup-major" placeholder="e.g. Computer Science">
+          </label>
+          <label class="setup-form__label">
+            <span class="setup-form__title">University</span>
+            <input type="text" id="setup-uni" placeholder="e.g. State University">
+          </label>
+        </div>
+        <div class="setup-form__row setup-form__row--actions">
+          <div class="setup-form__label">
+            <span class="setup-form__title">Avatar</span>
+            <div class="avatar-selector" id="avatar-selector">
+              <button type="button" class="avatar-chip is-selected" data-emoji="🎓">🎓</button>
+              <button type="button" class="avatar-chip" data-emoji="📚">📚</button>
+              <button type="button" class="avatar-chip" data-emoji="☕">☕</button>
+              <button type="button" class="avatar-chip" data-emoji="🎮">🎮</button>
+            </div>
+            <input type="hidden" id="setup-emoji" value="🎓">
+          </div>
+          <button type="submit" class="btn" id="profile-save-btn">Save profile</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="dashboard-quick card">
+      <h2 class="landing-section__title landing-section__title--inset">Quick links</h2>
+      <div class="dashboard-quick__grid">
+        <a href="week.html" class="btn btn--ghost">This Week</a>
+        <a href="bulletin.html" class="btn btn--ghost">Bulletin</a>
+        <a href="study.html" class="btn btn--ghost">Study Plan</a>
+        <a href="life.html" class="btn btn--ghost">Life Hub</a>
+        <a href="transcript.html" class="btn btn--ghost">Transcript</a>
+        <a href="billing.html" class="btn btn--ghost">Billing</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/home.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

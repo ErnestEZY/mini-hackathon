@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Sign in</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page-login">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header header--login"></header>
+
+  <main class="main main--login" id="main-content">
+    <section class="login-card card" aria-labelledby="login-title">
+      <div class="login-card__brand">
+        <span class="login-card__logo" aria-hidden="true">
+          <span class="login-card__logo-icon">🎓</span>
+          <span class="login-card__logo-abbr">SU</span>
+        </span>
+        <h1 class="login-card__title" id="login-title">Sign in to Survive Uni</h1>
+        <p class="login-card__sub">Use a demo account to explore the app with your profile loaded.</p>
+      </div>
+
+      <form class="login-form" id="login-form">
+        <label class="login-field">
+          <span class="login-field__label">Email address</span>
+          <span class="login-field__wrap">
+            <span class="login-field__icon" aria-hidden="true">✉️</span>
+            <input class="login-field__input" type="email" id="login-email" placeholder="alex@surviveuni.edu" required autocomplete="username">
+          </span>
+        </label>
+        <label class="login-field">
+          <span class="login-field__label">Password</span>
+          <span class="login-field__wrap">
+            <span class="login-field__icon" aria-hidden="true">🔒</span>
+            <input class="login-field__input" type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+          </span>
+        </label>
+        <p class="login-form__error" id="login-error" hidden>Invalid email or password.</p>
+        <button type="submit" class="btn btn--hero login-form__submit">Sign in</button>
+      </form>
+
+      <div class="login-demo card">
+        <h2 class="login-demo__title">Demo accounts</h2>
+        <ul class="login-demo__list">
+          <li>
+            <button type="button" class="login-demo__btn" data-email="alex@surviveuni.edu" data-password="student123">
+              <strong>Alex Mercer</strong>
+              <span>alex@surviveuni.edu · student123</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="login-demo__btn" data-email="sam@surviveuni.edu" data-password="squad456">
+              <strong>Sam Chen</strong>
+              <span>sam@surviveuni.edu · squad456</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <p class="login-card__footer"><a href="../index.html">← Back to home</a></p>
+    </section>
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

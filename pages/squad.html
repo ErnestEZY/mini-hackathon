@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Squad Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--squad">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Squad Hub</h2>
+        <p class="page-header__stats" id="stats-label">0 links · 0 tasks</p>
+      </div>
+      <p class="page-header__stats">Share useful resources and coordinate group tasks with your friends.</p>
+    </div>
+
+    <div class="squad-layout">
+
+      <section class="squad-panel card squad-panel--resources" aria-labelledby="resources-heading">
+        <div class="squad-panel__header">
+          <h3 class="squad-panel__title" id="resources-heading">Campus Shelf</h3>
+          <p class="squad-panel__desc">Save links your squad should know about</p>
+        </div>
+
+        <div class="squad-panel__body">
+          <button type="button" class="form-toggle" data-form-toggle="add-resource-section" aria-expanded="false" aria-controls="add-resource-section">Add link</button>
+
+          <section class="add-section is-collapsible is-open" id="add-resource-section">
+            <form class="add-form" id="add-resource-form">
+              <div class="add-form__row">
+                <label class="add-form__field add-form__field--grow">
+                  <span class="add-form__label">Title</span>
+                  <input type="text" id="resource-title" placeholder="e.g. CS101 lecture notes" required>
+                </label>
+                <label class="add-form__field add-form__field--grow">
+                  <span class="add-form__label">URL</span>
+                  <input type="url" id="resource-url" placeholder="https://..." required>
+                </label>
+                <label class="add-form__field">
+                  <span class="add-form__label">Type</span>
+                  <select id="resource-type">
+                    <option value="link">Link</option>
+                    <option value="pdf">PDF</option>
+                    <option value="slides">Slides</option>
+                    <option value="doc">Document</option>
+                  </select>
+                </label>
+                <label class="add-form__field">
+                  <span class="add-form__label">Subject</span>
+                  <input type="text" id="resource-subject" placeholder="e.g. CS101">
+                </label>
+                <button type="submit" class="btn">Save link</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="resource-filters">
+            <label class="search-field">
+              <span class="visually-hidden">Search resources</span>
+              <input type="search" id="resource-search" placeholder="Search by title or subject…">
+            </label>
+            <select class="select-inline" id="resource-course-filter" aria-label="Filter by subject">
+              <option value="">All subjects</option>
+            </select>
+          </div>
+
+          <ul class="resource-list" id="resource-list"></ul>
+          <p class="empty-state" id="resource-empty" style="display: none;">No links yet — add one for your squad.</p>
+        </div>
+      </section>
+
+      <section class="squad-panel card squad-panel--tasks" aria-labelledby="tasks-heading">
+        <div class="squad-panel__header">
+          <h3 class="squad-panel__title" id="tasks-heading">Squad Tasks</h3>
+          <p class="squad-panel__desc">Who's doing what this week</p>
+        </div>
+
+        <div class="squad-panel__body">
+          <button type="button" class="form-toggle" data-form-toggle="add-task-section" aria-expanded="false" aria-controls="add-task-section">Add squad task</button>
+
+          <section class="add-section is-collapsible is-open" id="add-task-section">
+            <form class="add-form" id="add-task-form">
+              <div class="add-form__row">
+                <label class="add-form__field add-form__field--grow">
+                  <span class="add-form__label">Task</span>
+                  <input type="text" id="task-title" placeholder="e.g. Split essay sections" required>
+                </label>
+                <label class="add-form__field">
+                  <span class="add-form__label">Friend</span>
+                  <input type="text" id="task-assignee" placeholder="e.g. Sam" required>
+                </label>
+                <label class="add-form__field">
+                  <span class="add-form__label">Day</span>
+                  <select id="task-day"></select>
+                </label>
+              </div>
+              <div class="add-form__row">
+                <label class="add-form__field add-form__field--grow">
+                  <span class="add-form__label">Note</span>
+                  <input type="text" id="task-note" placeholder="Optional details">
+                </label>
+                <button type="submit" class="btn btn--squad">Add task</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="squad-columns" id="squad-columns"></div>
+          <p class="empty-state" id="task-empty" style="display: none;">No squad tasks — add one to coordinate with friends.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <button type="button" class="squad-chat-fab" id="squad-chat-open" aria-haspopup="dialog" aria-controls="squad-chat-panel">
+    <span class="squad-chat-fab__icon" aria-hidden="true">💬</span>
+    <span class="squad-chat-fab__label">Squad Chat</span>
+    <span class="squad-chat-fab__badge" id="squad-chat-badge" hidden>0</span>
+  </button>
+
+  <div class="squad-chat-backdrop" id="squad-chat-backdrop" hidden></div>
+  <aside class="squad-chat-panel" id="squad-chat-panel" role="dialog" aria-labelledby="squad-chat-title" aria-modal="true" hidden>
+    <div class="squad-chat-panel__header">
+      <div>
+        <h3 class="squad-chat-panel__title" id="squad-chat-title">Squad Chat</h3>
+        <p class="squad-chat-panel__sub">CS Study Group · 4 members</p>
+      </div>
+      <button type="button" class="squad-chat-panel__close" id="squad-chat-close" aria-label="Close squad chat">&times;</button>
+    </div>
+    <div class="squad-chat-panel__messages" id="squad-chat-messages" aria-live="polite"></div>
+    <form class="squad-chat-panel__input" id="squad-chat-form">
+      <input type="text" id="squad-chat-text" placeholder="Message your squad…" autocomplete="off" required>
+      <button type="submit" class="btn btn--squad" aria-label="Send message">↑</button>
+    </form>
+  </aside>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/squad.js"></script>
+</body>
+</html>

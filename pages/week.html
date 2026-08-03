@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — This Week</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header">
+      <div class="page-header__row">
+        <h2 class="page-header__title">This Week</h2>
+        <p class="page-header__stats" id="stats-label">0 due · 0 done</p>
+      </div>
+      <p class="page-header__stats" id="urgency-label" style="margin-bottom: 0.5rem;"></p>
+      <div class="page-progress">
+        <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress__bar" id="progress-bar"></div>
+        </div>
+        <span class="progress__label" id="progress-label">0%</span>
+      </div>
+    </div>
+
+    <button type="button" class="form-toggle" data-form-toggle="add-form-section" aria-expanded="false" aria-controls="add-form-section">Add deadline</button>
+
+    <section class="add-section card is-collapsible is-open" id="add-form-section">
+      <h2 class="add-section__title">Add something due this week</h2>
+      <form class="add-form" id="add-form">
+        <div class="add-form__row">
+          <label class="add-form__field add-form__field--grow">
+            <span class="add-form__label">Title</span>
+            <input type="text" id="title-input" placeholder="e.g. CS101 Lab Report" required>
+          </label>
+          <div class="add-form__field">
+            <span class="add-form__label">Category</span>
+            <div class="category-chips" id="category-chips">
+              <button type="button" class="category-chip-btn is-active" data-value="class">Class</button>
+              <button type="button" class="category-chip-btn" data-value="assignment">Assignment</button>
+              <button type="button" class="category-chip-btn" data-value="club">Club</button>
+              <button type="button" class="category-chip-btn" data-value="social">Social</button>
+            </div>
+            <input type="hidden" id="category-input" value="class">
+          </div>
+          <label class="add-form__field">
+            <span class="add-form__label">Day</span>
+            <select id="day-input"></select>
+          </label>
+        </div>
+        <div class="add-form__row">
+          <label class="add-form__field add-form__field--grow">
+            <span class="add-form__label">Note</span>
+            <input type="text" id="note-input" placeholder="e.g. Submit on Canvas">
+          </label>
+          <label class="add-form__field">
+            <span class="add-form__label">With friend (optional)</span>
+            <input type="text" id="assignee-input" placeholder="e.g. Sam">
+          </label>
+          <button type="submit" class="btn">Add item</button>
+        </div>
+      </form>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Filter by category">
+      <button type="button" class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-filter="class" aria-pressed="false">Classes</button>
+      <button type="button" class="filter-btn" data-filter="assignment" aria-pressed="false">Assignments</button>
+      <button type="button" class="filter-btn" data-filter="club" aria-pressed="false">Clubs</button>
+      <button type="button" class="filter-btn" data-filter="social" aria-pressed="false">Social</button>
+      <button type="button" class="filter-btn" data-filter="group" aria-pressed="false">With friends</button>
+    </nav>
+
+    <nav class="filters view-toggle" id="view-toggle" aria-label="View mode">
+      <button type="button" class="filter-btn filter-btn--active" data-view="list" aria-pressed="true">List</button>
+      <button type="button" class="filter-btn" data-view="calendar" aria-pressed="false">Calendar</button>
+    </nav>
+
+    <section class="week-calendar card" id="week-calendar" hidden aria-label="Week calendar view"></section>
+    <section class="week-list" id="week-list"></section>
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/deadlines.js"></script>
+</body>
+</html>

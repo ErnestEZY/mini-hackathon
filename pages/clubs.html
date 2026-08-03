@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Clubs</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--clubs">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Club Directory</h2>
+        <p class="page-header__stats" id="stats-label">Browse & join campus clubs</p>
+      </div>
+      <p class="page-header__stats">Find societies that fit your interests — see meeting times, locations, and open spots.</p>
+    </div>
+
+    <nav class="filters" id="club-filters" aria-label="Filter clubs">
+      <button type="button" class="filter-btn filter-btn--active" data-category="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-category="academic" aria-pressed="false">Academic</button>
+      <button type="button" class="filter-btn" data-category="sports" aria-pressed="false">Sports</button>
+      <button type="button" class="filter-btn" data-category="arts" aria-pressed="false">Arts</button>
+      <button type="button" class="filter-btn" data-category="social" aria-pressed="false">Social</button>
+      <button type="button" class="filter-btn" data-category="joined" aria-pressed="false">My clubs</button>
+    </nav>
+
+    <div class="club-directory" id="club-directory"></div>
+    <p class="empty-state" id="club-empty" style="display: none;">No clubs match this filter.</p>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/clubs.js"></script>
+</body>
+</html>

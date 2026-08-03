@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Life Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--life">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Life Hub</h2>
+        <p class="page-header__stats" id="stats-label">Grades · Activity</p>
+      </div>
+      <p class="page-header__stats">Monitor assignment results, spot trends, and follow everything happening across Survive Uni.</p>
+    </div>
+
+    <section class="life-quick-links card" aria-label="Academic links">
+      <a href="transcript.html" class="life-quick-link">
+        <span class="life-quick-link__icon" aria-hidden="true">📜</span>
+        <span class="life-quick-link__text">
+          <strong>Transcript</strong>
+          <span>Semester results & CGPA</span>
+        </span>
+      </a>
+      <a href="billing.html" class="life-quick-link">
+        <span class="life-quick-link__icon" aria-hidden="true">💳</span>
+        <span class="life-quick-link__text">
+          <strong>Billing</strong>
+          <span>Subject fees & payments</span>
+        </span>
+      </a>
+    </section>
+
+    <section class="life-insights card" id="life-insights" aria-labelledby="insights-heading">
+      <h3 class="campus-section__title" id="insights-heading">Academic snapshot</h3>
+      <div class="life-insights__grid" id="insights-grid"></div>
+    </section>
+
+    <nav class="filters" id="life-tabs" aria-label="Life Hub sections">
+      <button type="button" class="filter-btn filter-btn--active" data-tab="grades" aria-pressed="true">Grades</button>
+      <button type="button" class="filter-btn" data-tab="activity" aria-pressed="false">Activity</button>
+    </nav>
+
+    <section class="life-panel" id="panel-grades">
+      <div class="life-grades-overview">
+        <div class="stat-grid" id="grade-stats"></div>
+      </div>
+
+      <div class="life-split">
+        <div class="card life-chart-card">
+          <h3 class="campus-section__title">Grade trend</h3>
+          <div class="life-chart-wrap" id="grade-chart"></div>
+        </div>
+        <div class="card life-grades-card">
+          <div class="life-panel__header">
+            <h3 class="campus-section__title">All results</h3>
+            <button type="button" class="btn btn--sm btn--life" id="add-grade-btn">Add grade</button>
+          </div>
+          <div class="life-grades-list" id="grades-list"></div>
+        </div>
+      </div>
+
+      <section class="add-section card is-collapsible" id="add-grade-section" hidden>
+        <h3 class="add-section__title">Add a grade</h3>
+        <form class="add-form" id="add-grade-form">
+          <div class="add-form__row">
+            <label class="add-form__field">
+              <span class="add-form__label">Course</span>
+              <input type="text" id="grade-course" placeholder="e.g. CS101" required>
+            </label>
+            <label class="add-form__field add-form__field--grow">
+              <span class="add-form__label">Assignment</span>
+              <input type="text" id="grade-title" placeholder="e.g. Midterm">
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">Score</span>
+              <input type="number" id="grade-score" min="0" required>
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">Max</span>
+              <input type="number" id="grade-max" min="1" value="100" required>
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">Weight</span>
+              <input type="number" id="grade-weight" min="0.05" max="1" step="0.05" value="0.1">
+            </label>
+            <button type="submit" class="btn btn--life">Save</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section class="life-panel" id="panel-activity" hidden>
+      <div class="life-panel__toolbar">
+        <select class="add-form select-inline" id="activity-filter" aria-label="Filter by action">
+          <option value="">All actions</option>
+          <option value="complete">Completed</option>
+          <option value="create">Added</option>
+          <option value="share">Shared</option>
+          <option value="grade">Grades</option>
+          <option value="join">Joined</option>
+          <option value="explore">Explored</option>
+        </select>
+      </div>
+      <div class="card activity-feed" id="activity-feed"></div>
+    </section>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/life.js"></script>
+</body>
+</html>

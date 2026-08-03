@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Campus Guide</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--campus">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Campus Guide</h2>
+        <p class="page-header__stats" id="stats-label">New here? Find your classes & buildings</p>
+      </div>
+      <p class="page-header__stats">Explore the campus map, see where your lectures are, and tap info spots to learn about university services.</p>
+    </div>
+
+    <section class="campus-today card campus-today--first" aria-labelledby="today-heading">
+      <div class="campus-today__header">
+        <h3 class="campus-section__title" id="today-heading">Today's classes</h3>
+        <a href="classes.html" class="campus-today__link">Full schedule & attendance →</a>
+      </div>
+      <ul class="campus-class-list" id="today-classes"></ul>
+      <p class="empty-state" id="today-empty" style="display: none;">No classes scheduled for today — enjoy the free block!</p>
+    </section>
+
+    <section class="campus-info-bar card" aria-labelledby="info-bar-heading">
+      <div class="campus-info-bar__header">
+        <h3 class="campus-section__title" id="info-bar-heading">Know your campus</h3>
+        <p class="campus-section__sub">Tap a topic to see details — or find the spot on the map</p>
+      </div>
+      <div class="campus-info-chips" id="info-chips"></div>
+    </section>
+
+    <div class="campus-layout">
+
+      <section class="campus-map-panel card" aria-labelledby="map-heading">
+        <div class="campus-map-panel__header">
+          <h3 class="campus-map-panel__title" id="map-heading">Campus map</h3>
+          <p class="campus-map-panel__desc">Tap a building or info spot for directions and details</p>
+        </div>
+        <div class="campus-map" id="campus-map" role="img" aria-label="Interactive campus map">
+          <div class="campus-map__ground" aria-hidden="true">
+            <span class="campus-map__path campus-map__path--h"></span>
+            <span class="campus-map__path campus-map__path--v"></span>
+            <span class="campus-map__label campus-map__label--north">North ↑</span>
+          </div>
+          <div class="campus-map__pins" id="map-pins"></div>
+          <div class="campus-map__info-pins" id="map-info-pins"></div>
+        </div>
+      </section>
+
+      <aside class="campus-detail card" id="building-detail" aria-live="polite">
+        <p class="campus-detail__placeholder">Select a building or info spot on the map to see directions and campus information.</p>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/campus.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Feedback</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--feedback">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Feedback & Questions</h2>
+        <p class="page-header__stats" id="stats-label">Ask the university anything</p>
+      </div>
+      <p class="page-header__stats">Submit feedback, ask about campus services, or browse common questions answered by student support.</p>
+    </div>
+
+    <section class="feedback-faq card" aria-labelledby="faq-heading">
+      <h3 class="campus-section__title" id="faq-heading">Common questions</h3>
+      <div class="feedback-faq__list" id="faq-list"></div>
+    </section>
+
+    <div class="feedback-layout">
+      <section class="card feedback-form-card" aria-labelledby="submit-heading">
+        <h3 class="campus-section__title" id="submit-heading">Submit feedback or a question</h3>
+        <p class="feedback-form-card__sub">We route this to the right campus team — typical reply within 1–2 business days.</p>
+
+        <form class="add-form" id="feedback-form">
+          <div class="add-form__row">
+            <label class="add-form__field">
+              <span class="add-form__label">Category</span>
+              <select id="feedback-category" required></select>
+            </label>
+            <label class="add-form__field add-form__field--grow">
+              <span class="add-form__label">Subject</span>
+              <input type="text" id="feedback-subject" placeholder="e.g. Dorm maintenance request" required>
+            </label>
+          </div>
+          <label class="add-form__field">
+            <span class="add-form__label">Your message</span>
+            <textarea id="feedback-message" rows="4" placeholder="Describe your question or feedback in detail…" required></textarea>
+          </label>
+          <button type="submit" class="btn btn--feedback">Send to university</button>
+        </form>
+      </section>
+
+      <section class="card feedback-history" aria-labelledby="history-heading">
+        <h3 class="campus-section__title" id="history-heading">Your submissions</h3>
+        <div class="feedback-history__list" id="feedback-list"></div>
+        <p class="empty-state" id="feedback-empty" hidden>No submissions yet — ask your first question above.</p>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/feedback.js"></script>
+</body>
+</html>

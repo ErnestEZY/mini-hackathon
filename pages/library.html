@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Library</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--library">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Research Library</h2>
+        <p class="page-header__stats" id="stats-label">Books · Journals · Research</p>
+      </div>
+      <p class="page-header__stats">Search academic resources for your courses — save to your reading list and track what you've read.</p>
+    </div>
+
+    <section class="library-search card">
+      <form class="add-form" id="search-form">
+        <div class="add-form__row">
+          <label class="add-form__field add-form__field--grow">
+            <span class="add-form__label">Search</span>
+            <input type="search" id="search-input" placeholder="Title, author, subject, or keyword…">
+          </label>
+          <button type="submit" class="btn btn--library">Search</button>
+        </div>
+      </form>
+      <nav class="filters" id="type-filters" aria-label="Filter by type">
+        <button type="button" class="filter-btn filter-btn--active" data-type="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-type="book" aria-pressed="false">📚 Books</button>
+        <button type="button" class="filter-btn" data-type="journal" aria-pressed="false">📰 Journals</button>
+        <button type="button" class="filter-btn" data-type="research" aria-pressed="false">🔬 Research</button>
+        <button type="button" class="filter-btn" data-type="saved" aria-pressed="false">Saved</button>
+      </nav>
+    </section>
+
+    <section class="library-results" id="library-results" aria-live="polite"></section>
+    <p class="empty-state" id="library-empty" style="display: none;">No resources found — try a different search or filter.</p>
+
+    <section class="add-section card" style="margin-top: 1.5rem;">
+      <h3 class="add-section__title">Add a resource manually</h3>
+      <form class="add-form" id="add-library-form">
+        <div class="add-form__row">
+          <label class="add-form__field add-form__field--grow">
+            <span class="add-form__label">Title</span>
+            <input type="text" id="lib-title" placeholder="e.g. Introduction to ML" required>
+          </label>
+          <label class="add-form__field add-form__field--grow">
+            <span class="add-form__label">Author(s)</span>
+            <input type="text" id="lib-authors" placeholder="e.g. Smith, Jones">
+          </label>
+          <label class="add-form__field">
+            <span class="add-form__label">Type</span>
+            <select id="lib-type">
+              <option value="book">Book</option>
+              <option value="journal">Journal</option>
+              <option value="research">Research</option>
+            </select>
+          </label>
+        </div>
+        <div class="add-form__row">
+          <label class="add-form__field">
+            <span class="add-form__label">Subject</span>
+            <input type="text" id="lib-subject" placeholder="e.g. CS101">
+          </label>
+          <label class="add-form__field">
+            <span class="add-form__label">Source</span>
+            <input type="text" id="lib-source" placeholder="e.g. Central Library">
+          </label>
+          <label class="add-form__field add-form__field--grow">
+            <span class="add-form__label">URL</span>
+            <input type="url" id="lib-url" placeholder="https://...">
+          </label>
+          <button type="submit" class="btn btn--library">Add resource</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/library.js"></script>
+</body>
+</html>

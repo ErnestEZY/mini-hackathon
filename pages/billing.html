@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Billing</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--billing">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Billing</h2>
+        <p class="page-header__stats" id="stats-label">Semester subject payments</p>
+      </div>
+      <p class="page-header__stats">Track tuition and subject fees for the current semester — pay on time to stay enrolled.</p>
+    </div>
+
+    <div class="billing-summary" id="billing-summary"></div>
+
+    <div class="billing-toolbar">
+      <nav class="filters" id="billing-filters" aria-label="Filter billing">
+        <button type="button" class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+        <button type="button" class="filter-btn" data-filter="paid" aria-pressed="false">Paid</button>
+        <button type="button" class="filter-btn" data-filter="overdue" aria-pressed="false">Overdue</button>
+      </nav>
+    </div>
+
+    <section class="billing-list" id="billing-list" aria-live="polite"></section>
+    <p class="empty-state" id="billing-empty" style="display: none;">No billing records match this filter.</p>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/billing.js"></script>
+</body>
+</html>

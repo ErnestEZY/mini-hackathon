@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Study Plan</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header"></header>
+
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Study Plan</h2>
+        <p class="page-header__stats" id="stats-label">0 min planned</p>
+      </div>
+      <p class="page-header__stats" style="margin-bottom: 0;">Schedule focus blocks, then use the timer to stay on track.</p>
+    </div>
+
+    <div class="study-layout">
+      <div>
+        <button type="button" class="form-toggle" data-form-toggle="add-form-section" aria-expanded="false" aria-controls="add-form-section">Add study block</button>
+
+        <section class="add-section card is-collapsible is-open" id="add-form-section">
+          <h2 class="add-section__title">Add a study block</h2>
+          <form class="add-form" id="add-form">
+            <div class="add-form__row">
+              <label class="add-form__field add-form__field--grow">
+                <span class="add-form__label">Title</span>
+                <input type="text" id="title-input" placeholder="e.g. Revise CS101 sorting" required>
+              </label>
+              <label class="add-form__field">
+                <span class="add-form__label">Day</span>
+                <select id="day-input"></select>
+              </label>
+              <div class="add-form__field">
+                <span class="add-form__label">Duration</span>
+                <div class="segmented" id="duration-selector">
+                  <button type="button" class="segmented__btn" data-duration="30">30m</button>
+                  <button type="button" class="segmented__btn is-selected" data-duration="60">60m</button>
+                  <button type="button" class="segmented__btn" data-duration="90">90m</button>
+                </div>
+                <input type="hidden" id="duration-input" value="60">
+              </div>
+              <button type="submit" class="btn">Add block</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="week-list" id="study-list"></section>
+      </div>
+
+      <aside class="study-sidebar">
+        <div class="pomodoro-panel card" aria-label="Study timer">
+          <h3 class="pomodoro-panel__title">Focus timer</h3>
+          <div class="pomodoro-time" id="pomodoro-time-display">25:00</div>
+          <div class="pomodoro-label" id="pomodoro-state-label">Ready</div>
+          <p class="pomodoro-active-task" id="pomodoro-active-title">Select a block to focus on</p>
+          <div class="pomodoro-controls">
+            <button type="button" class="pomodoro-btn pomodoro-btn--start" id="pomodoro-start-btn">Start</button>
+            <button type="button" class="pomodoro-btn" id="pomodoro-reset-btn">Reset</button>
+          </div>
+        </div>
+
+        <section class="study-sos card" aria-labelledby="sos-title">
+          <div class="study-sos__header">
+            <span class="study-sos__badge" aria-hidden="true">🆘</span>
+            <div>
+              <h3 class="study-sos__title" id="sos-title">Study SOS</h3>
+              <p class="study-sos__sub">Chat assistant — reports, resources & key notes</p>
+            </div>
+          </div>
+
+          <div class="sos-context">
+            <label class="sos-context__field">
+              <span class="add-form__label">Subject</span>
+              <input type="text" id="sos-subject" placeholder="e.g. CS101 Midterm">
+            </label>
+            <label class="sos-context__field sos-context__field--sm">
+              <span class="add-form__label">Time left</span>
+              <select id="sos-hours">
+                <option value="2">2h</option>
+                <option value="6">6h</option>
+                <option value="12" selected>12h</option>
+                <option value="24">24h</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="sos-chat" id="sos-chat" role="log" aria-live="polite" aria-label="Study SOS chat"></div>
+
+          <div class="sos-shortcuts" aria-label="Quick actions">
+            <button type="button" class="sos-shortcut" data-shortcut="report">
+              <span aria-hidden="true">📄</span> Report
+            </button>
+            <button type="button" class="sos-shortcut" data-shortcut="upload">
+              <span aria-hidden="true">📎</span> Upload
+            </button>
+            <button type="button" class="sos-shortcut" data-shortcut="highlight">
+              <span aria-hidden="true">✨</span> Key notes
+            </button>
+            <button type="button" class="sos-shortcut" data-shortcut="cram">
+              <span aria-hidden="true">🆘</span> Cram plan
+            </button>
+          </div>
+
+          <div class="sos-upload-panel" id="sos-upload-panel" hidden>
+            <p class="sos-upload-panel__label">Add a resource for your squad</p>
+            <label class="add-form__field">
+              <span class="add-form__label">Title</span>
+              <input type="text" id="sos-upload-title" placeholder="e.g. Lecture slides Ch.5">
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">URL or file</span>
+              <input type="text" id="sos-upload-url" placeholder="https://… or paste link">
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">Or pick a file</span>
+              <input type="file" id="sos-upload-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt">
+            </label>
+            <button type="button" class="btn btn--study-sos btn--sm" id="sos-upload-submit">Save to Squad Hub</button>
+          </div>
+
+          <form class="sos-chat-input" id="sos-chat-form">
+            <input type="text" id="sos-input" placeholder="Ask or paste notes to highlight…" autocomplete="off">
+            <button type="submit" class="btn btn--study-sos btn--sm" aria-label="Send message">↑</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/study.js"></script>
+</body>
+</html>

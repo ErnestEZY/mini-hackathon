@@ -1,137 +1,202 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Life Hub</title>
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/themes.css">
+  <title>Survive Uni</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <div class="app-layout">
-    <aside class="sidebar">
-      <div class="sidebar__logo">
-        <div class="sidebar__logo-icon">📚</div>
-        <span class="sidebar__logo-text">Life Hub</span>
-      </div>
-      <nav class="sidebar__nav" id="sidebar-nav">
-        <a href="#dashboard" class="nav-link active" data-section="dashboard">
-          <span class="nav-link__icon">🏠</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="#classes" class="nav-link" data-section="classes">
-          <span class="nav-link__icon">📅</span>
-          <span>Classes</span>
-        </a>
-        <a href="#assignments" class="nav-link" data-section="assignments">
-          <span class="nav-link__icon">📝</span>
-          <span>Assignments</span>
-        </a>
-        <a href="#study-plan" class="nav-link" data-section="study-plan">
-          <span class="nav-link__icon">📖</span>
-          <span>Study Plan</span>
-        </a>
-        <a href="#resources" class="nav-link" data-section="resources">
-          <span class="nav-link__icon">📁</span>
-          <span>Resources</span>
-        </a>
-        <a href="#groups" class="nav-link" data-section="groups">
-          <span class="nav-link__icon">👥</span>
-          <span>Groups</span>
-        </a>
-        <a href="#grades" class="nav-link" data-section="grades">
-          <span class="nav-link__icon">📊</span>
-          <span>Grades</span>
-        </a>
-        <a href="#activity" class="nav-link" data-section="activity">
-          <span class="nav-link__icon">🔔</span>
-          <span>Activity</span>
-        </a>
-      </nav>
-      <div class="sidebar__footer">
-        <a href="#settings" class="nav-link" data-section="settings">
-          <span class="nav-link__icon">⚙️</span>
-          <span>Settings</span>
-        </a>
-      </div>
-    </aside>
+<body class="page-home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <header class="header">
-      <div class="header__left">
-        <h1 class="header__title" id="page-title">Dashboard</h1>
-        <div class="week-picker" id="week-picker">
-          <button class="btn btn--icon btn--sm" id="week-prev" aria-label="Previous week">◀</button>
-          <span class="week-picker__label" id="week-label">This Week</span>
-          <button class="btn btn--icon btn--sm" id="week-next" aria-label="Next week">▶</button>
-          <button class="btn btn--secondary btn--sm" id="week-today">Today</button>
+  <header class="landing-header">
+    <a href="index.html" class="brand brand--landing">
+      <span class="brand__mark" aria-hidden="true">
+        <span class="brand__mark-icon">🎓</span>
+        <span class="brand__mark-abbr">SU</span>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Survive Uni</span>
+        <span class="brand__tagline">Survive the week, not the semester.</span>
+      </span>
+    </a>
+    <div class="landing-header__actions">
+      <button type="button" class="header-tool-btn header-tool-btn--landing" id="theme-toggle-btn" aria-label="Toggle theme">
+        <span aria-hidden="true">🌙</span>
+      </button>
+      <a href="pages/login.html" class="btn btn--hero btn--sm">Sign in</a>
+    </div>
+  </header>
+
+  <main class="main main--landing" id="main-content">
+
+    <section class="landing-hero landing-hero--full" aria-labelledby="landing-title">
+      <div class="landing-hero__glow" aria-hidden="true"></div>
+      <div class="landing-hero__inner">
+        <div class="landing-logo" aria-hidden="true">
+          <div class="landing-logo__ring landing-logo__ring--outer"></div>
+          <div class="landing-logo__ring landing-logo__ring--inner"></div>
+          <div class="landing-logo__mark">
+            <span class="landing-logo__icon">🎓</span>
+            <span class="landing-logo__abbr">SU</span>
+          </div>
+        </div>
+
+        <div class="landing-hero__content">
+          <p class="landing-eyebrow">Your campus survival system</p>
+          <h1 class="landing-title" id="landing-title">Survive Uni</h1>
+          <p class="landing-lead">
+            A lightweight web app built for real student life — classes, assignments, clubs, and friend groups.
+            Track what's due this week, plan focus time, find your way around campus, and stay in sync with your squad.
+          </p>
+          <p class="landing-week" id="landing-week-label"></p>
+          <div class="landing-cta">
+            <a href="pages/login.html" class="btn btn--hero">Sign in to get started</a>
+            <a href="pages/week.html" class="btn btn--ghost">Preview the app</a>
+          </div>
         </div>
       </div>
-      <div class="header__right">
-        <button class="btn btn--icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
-        <div class="user-badge" id="user-switcher">
-          <div class="user-avatar" id="user-avatar">AY</div>
-          <select class="form-control" id="user-select" style="border:none;background:transparent;padding:0;min-width:100px;">
-          </select>
-        </div>
+    </section>
+
+    <div class="landing-wrap">
+
+    <section class="landing-section" aria-labelledby="features-heading">
+      <h2 class="landing-section__title" id="features-heading">What's inside</h2>
+      <p class="landing-section__intro">Sign in to unlock your personal dashboard, XP, and saved progress.</p>
+      <div class="feature-grid">
+
+        <a href="pages/life.html" class="feature-card card feature-card--life">
+          <span class="feature-card__icon" aria-hidden="true">📊</span>
+          <h3 class="feature-card__title">Life Hub</h3>
+          <p class="feature-card__desc">Monitor your grades with trend charts and follow a live activity feed of everything you do across Survive Uni.</p>
+          <span class="feature-card__link">Check life hub →</span>
+        </a>
+
+        <a href="pages/week.html" class="feature-card card feature-card--week">
+          <span class="feature-card__icon" aria-hidden="true">📅</span>
+          <h3 class="feature-card__title">This Week</h3>
+          <p class="feature-card__desc">Track assignments, classes, deadlines, and club events. Switch between list and calendar view to see your whole week at a glance.</p>
+          <span class="feature-card__link">Open planner →</span>
+        </a>
+
+        <a href="pages/bulletin.html" class="feature-card card feature-card--bulletin">
+          <span class="feature-card__icon" aria-hidden="true">📢</span>
+          <h3 class="feature-card__title">Uni Bulletin</h3>
+          <p class="feature-card__desc">Official campus announcements and university-released exam timetables — rooms, seats, and dates in one place.</p>
+          <span class="feature-card__link">View bulletin →</span>
+        </a>
+
+        <a href="pages/study.html" class="feature-card card feature-card--study">
+          <span class="feature-card__icon" aria-hidden="true">📖</span>
+          <h3 class="feature-card__title">Study Plan</h3>
+          <p class="feature-card__desc">Schedule focus blocks, run a pomodoro timer, and use Study SOS — an AI cram assistant when exams are tomorrow.</p>
+          <span class="feature-card__link">Plan a session →</span>
+        </a>
+
+        <a href="pages/squad.html" class="feature-card card feature-card--squad">
+          <span class="feature-card__icon" aria-hidden="true">👥</span>
+          <h3 class="feature-card__title">Squad Hub</h3>
+          <p class="feature-card__desc">Share useful links with friends, coordinate group tasks, and chat with your squad in real time.</p>
+          <span class="feature-card__link">Meet the squad →</span>
+        </a>
+
+        <a href="pages/campus.html" class="feature-card card feature-card--campus">
+          <span class="feature-card__icon" aria-hidden="true">🗺️</span>
+          <h3 class="feature-card__title">Campus Guide</h3>
+          <p class="feature-card__desc">Explore the campus map, find lecture rooms, and tap info spots for registrar, library, dining, and safety details.</p>
+          <span class="feature-card__link">Find your way →</span>
+        </a>
+
+        <a href="pages/classes.html" class="feature-card card feature-card--classes">
+          <span class="feature-card__icon" aria-hidden="true">🎓</span>
+          <h3 class="feature-card__title">Classes</h3>
+          <p class="feature-card__desc">Track your attendance rate and manage your weekly class schedule — with quick links to rooms on the campus map.</p>
+          <span class="feature-card__link">View classes →</span>
+        </a>
+
+        <a href="pages/clubs.html" class="feature-card card feature-card--clubs">
+          <span class="feature-card__icon" aria-hidden="true">🎉</span>
+          <h3 class="feature-card__title">Clubs</h3>
+          <p class="feature-card__desc">Browse campus societies by category — see meeting times, locations, and open spots before sign-up closes.</p>
+          <span class="feature-card__link">Find a club →</span>
+        </a>
+
+        <a href="pages/library.html" class="feature-card card feature-card--library">
+          <span class="feature-card__icon" aria-hidden="true">📚</span>
+          <h3 class="feature-card__title">Research Library</h3>
+          <p class="feature-card__desc">Search books, journals, and research papers for your courses — save to your reading list and track what you've read.</p>
+          <span class="feature-card__link">Browse resources →</span>
+        </a>
+
+        <a href="pages/billing.html" class="feature-card card feature-card--billing">
+          <span class="feature-card__icon" aria-hidden="true">💳</span>
+          <h3 class="feature-card__title">Billing</h3>
+          <p class="feature-card__desc">Track semester subject fees and tuition payments — see what's paid, pending, or overdue before enrollment deadlines.</p>
+          <span class="feature-card__link">View billing →</span>
+        </a>
+
+        <a href="pages/transcript.html" class="feature-card card feature-card--transcript">
+          <span class="feature-card__icon" aria-hidden="true">📜</span>
+          <h3 class="feature-card__title">Transcript</h3>
+          <p class="feature-card__desc">Your semester-by-semester academic record with term GPAs, cumulative CGPA, and a built-in CGPA calculator.</p>
+          <span class="feature-card__link">View transcript →</span>
+        </a>
+
+        <a href="pages/feedback.html" class="feature-card card feature-card--feedback">
+          <span class="feature-card__icon" aria-hidden="true">✉️</span>
+          <h3 class="feature-card__title">Feedback & Questions</h3>
+          <p class="feature-card__desc">Ask the university about facilities, academics, billing, or IT — browse FAQs and track replies to your submissions.</p>
+          <span class="feature-card__link">Get answers →</span>
+        </a>
+
       </div>
-    </header>
+    </section>
 
-    <main class="main-content">
-      <section id="section-dashboard" class="section active">
-        <div id="dashboard-content"></div>
-      </section>
+    <section class="landing-steps" aria-labelledby="steps-heading">
+      <h2 class="landing-section__title landing-section__title--inset" id="steps-heading">How it works</h2>
+      <ol class="steps-list">
+        <li class="steps-list__item">
+          <span class="steps-list__num">1</span>
+          <div>
+            <strong>Sign in</strong>
+            <p>Use a demo student account to load your profile and survival progress.</p>
+          </div>
+        </li>
+        <li class="steps-list__item">
+          <span class="steps-list__num">2</span>
+          <div>
+            <strong>Add what's due</strong>
+            <p>Drop in classes, assignments, club sign-ups, or social plans for the current week.</p>
+          </div>
+        </li>
+        <li class="steps-list__item">
+          <span class="steps-list__num">3</span>
+          <div>
+            <strong>Plan & focus</strong>
+            <p>Block study time around your deadlines and use the built-in focus timer.</p>
+          </div>
+        </li>
+        <li class="steps-list__item">
+          <span class="steps-list__num">4</span>
+          <div>
+            <strong>Survive together</strong>
+            <p>Share resources and split tasks with your friend group in Squad Hub.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-      <section id="section-classes" class="section">
-        <div id="classes-content"></div>
-      </section>
+    </div>
+  </main>
 
-      <section id="section-assignments" class="section">
-        <div id="assignments-content"></div>
-      </section>
+  <footer class="landing-footer">
+    <div class="landing-wrap landing-footer__inner">
+      <p>Survive Uni — built for students, by students.</p>
+      <a href="pages/login.html">Sign in</a>
+    </div>
+  </footer>
 
-      <section id="section-study-plan" class="section">
-        <div id="study-plan-content"></div>
-      </section>
-
-      <section id="section-resources" class="section">
-        <div id="resources-content"></div>
-      </section>
-
-      <section id="section-groups" class="section">
-        <div id="groups-content"></div>
-      </section>
-
-      <section id="section-grades" class="section">
-        <div id="grades-content"></div>
-      </section>
-
-      <section id="section-activity" class="section">
-        <div id="activity-content"></div>
-      </section>
-
-      <section id="section-settings" class="section">
-        <div id="settings-content"></div>
-      </section>
-    </main>
-  </div>
-
-  <div class="toast-container" id="toast-container"></div>
-  <div id="modal-root"></div>
-
-  <script src="js/mock-data.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/activity.js"></script>
-  <script src="js/themes.js"></script>
-  <script src="js/dashboard.js"></script>
-  <script src="js/classes.js"></script>
-  <script src="js/assignments.js"></script>
-  <script src="js/study-plan.js"></script>
-  <script src="js/resources.js"></script>
-  <script src="js/groups.js"></script>
-  <script src="js/grades.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>

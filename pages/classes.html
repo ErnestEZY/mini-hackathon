@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Classes</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--classes">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Classes</h2>
+        <p class="page-header__stats" id="stats-label">0 classes</p>
+      </div>
+      <p class="page-header__stats">Track attendance and manage your weekly timetable — rooms link to the campus map.</p>
+    </div>
+
+    <section class="attendance-hero card" aria-labelledby="attendance-heading">
+      <div class="attendance-hero__main">
+        <h3 class="visually-hidden" id="attendance-heading">Attendance rate</h3>
+        <div class="attendance-hero__ring" aria-hidden="true">
+          <svg class="attendance-hero__svg" viewBox="0 0 120 120">
+            <circle class="attendance-hero__track" cx="60" cy="60" r="52"></circle>
+            <circle class="attendance-hero__fill" id="attendance-ring" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span class="attendance-hero__pct" id="attendance-pct">0%</span>
+        </div>
+        <div class="attendance-hero__copy">
+          <p class="attendance-hero__label">Overall attendance</p>
+          <p class="attendance-hero__meta" id="attendance-meta">0 present · 0 sessions logged</p>
+          <p class="attendance-hero__hint">Mark today's sessions below to keep your rate up to date.</p>
+        </div>
+      </div>
+      <div class="attendance-hero__today" id="today-attendance"></div>
+    </section>
+
+    <section class="campus-schedule" aria-labelledby="schedule-heading">
+      <div class="campus-schedule__header">
+        <h3 class="campus-section__title" id="schedule-heading">My class schedule</h3>
+        <p class="campus-section__sub">Add your weekly timetable — use Campus Guide to find rooms on the map</p>
+      </div>
+
+      <button type="button" class="form-toggle" data-form-toggle="add-class-section" aria-expanded="false" aria-controls="add-class-section">Add class</button>
+
+      <section class="add-section card is-collapsible is-open" id="add-class-section">
+        <form class="add-form" id="add-class-form">
+          <div class="add-form__row">
+            <label class="add-form__field add-form__field--grow">
+              <span class="add-form__label">Class name</span>
+              <input type="text" id="class-name" placeholder="e.g. CS101 Lecture" required>
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">Day</span>
+              <select id="class-day">
+                <option value="0">Monday</option>
+                <option value="1">Tuesday</option>
+                <option value="2">Wednesday</option>
+                <option value="3">Thursday</option>
+                <option value="4">Friday</option>
+                <option value="5">Saturday</option>
+                <option value="6">Sunday</option>
+              </select>
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">Start</span>
+              <input type="time" id="class-start" value="09:00" required>
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">End</span>
+              <input type="time" id="class-end" value="10:30" required>
+            </label>
+          </div>
+          <div class="add-form__row">
+            <label class="add-form__field">
+              <span class="add-form__label">Building</span>
+              <select id="class-building" required></select>
+            </label>
+            <label class="add-form__field">
+              <span class="add-form__label">Room</span>
+              <input type="text" id="class-room" placeholder="e.g. A-201">
+            </label>
+            <label class="add-form__field add-form__field--grow">
+              <span class="add-form__label">Instructor</span>
+              <input type="text" id="class-instructor" placeholder="Optional">
+            </label>
+            <button type="submit" class="btn btn--class">Add class</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="week-list" id="schedule-list"></div>
+    </section>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/classes.js"></script>
+</body>
+</html>

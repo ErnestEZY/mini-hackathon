@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive Uni — Uni Bulletin</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="header"></header>
+  <div id="status-region" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="main" id="main-content">
+
+    <div class="page-header page-header--bulletin">
+      <div class="page-header__row">
+        <h2 class="page-header__title">Uni Bulletin</h2>
+        <p class="page-header__stats" id="stats-label">Announcements & exam schedules</p>
+      </div>
+      <p class="page-header__stats">Official university updates, exam timetables, and your daily alerts — deadlines, clubs, squad messages, and more.</p>
+    </div>
+
+    <nav class="filters" id="bulletin-tabs" aria-label="Bulletin sections">
+      <button type="button" class="filter-btn filter-btn--active" data-tab="announcements" aria-pressed="true">Announcements</button>
+      <button type="button" class="filter-btn" data-tab="exams" aria-pressed="false">Exam schedule</button>
+      <button type="button" class="filter-btn" data-tab="daily" aria-pressed="false">Daily alerts</button>
+    </nav>
+
+    <section class="bulletin-panel" id="panel-announcements">
+      <div class="bulletin-toolbar">
+        <select class="select-inline" id="announcement-filter" aria-label="Filter announcements">
+          <option value="">All categories</option>
+          <option value="exam">Exam notices</option>
+          <option value="academic">Academic</option>
+          <option value="general">General</option>
+        </select>
+        <button type="button" class="btn btn--ghost btn--sm" id="mark-all-read">Mark all read</button>
+      </div>
+      <div class="bulletin-list" id="announcement-list" aria-live="polite"></div>
+      <p class="empty-state" id="announcement-empty" hidden>No announcements match this filter.</p>
+    </section>
+
+    <section class="bulletin-panel" id="panel-exams" hidden>
+      <div class="exam-summary" id="exam-summary"></div>
+      <div class="exam-list" id="exam-list" aria-live="polite"></div>
+      <p class="empty-state" id="exam-empty" hidden>No exams scheduled yet.</p>
+    </section>
+
+    <section class="bulletin-panel" id="panel-daily" hidden>
+      <div class="bulletin-toolbar">
+        <select class="select-inline" id="daily-filter" aria-label="Filter daily alerts">
+          <option value="">All alerts</option>
+          <option value="deadline">Due dates</option>
+          <option value="submission">Submissions</option>
+          <option value="club">Clubs & activities</option>
+          <option value="squad">Squad & friends</option>
+          <option value="study">Study reminders</option>
+          <option value="grade">Grades</option>
+          <option value="social">Social plans</option>
+        </select>
+        <button type="button" class="btn btn--ghost btn--sm" id="mark-daily-read">Mark all read</button>
+      </div>
+      <div class="bulletin-list" id="daily-list" aria-live="polite"></div>
+      <p class="empty-state" id="daily-empty" hidden>No alerts match this filter.</p>
+    </section>
+
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/bulletin.js"></script>
+</body>
+</html>

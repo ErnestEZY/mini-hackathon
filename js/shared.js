@@ -99,9 +99,17 @@ function getWeekDays() {
 
 function formatWeekLabel() {
   const { monday, sunday } = getWeekBounds();
-  const start = `${MONTH_NAMES[monday.getMonth()]} ${monday.getDate()}`;
-  const end = `${MONTH_NAMES[sunday.getMonth()]} ${sunday.getDate()}`;
-  return `Week of ${start} \u2013 ${end}`;
+  const startMonth = MONTH_NAMES[monday.getMonth()];
+  const endMonth = MONTH_NAMES[sunday.getMonth()];
+  const startDay = monday.getDate();
+  const endDay = sunday.getDate();
+  return `Week of ${startMonth} ${startDay} \u2013 ${endMonth} ${endDay}`;
+}
+
+function updateTopBarWeekLabel() {
+  const el = document.getElementById("topbar-week-label");
+  if (!el) return;
+  el.textContent = formatWeekLabel();
 }
 
 function isInCurrentWeek(isoDate) {
@@ -206,6 +214,9 @@ function renderTopBarGamifyHtml() {
 function renderTopBarHtml() {
   return `
     <div class="topbar__inner">
+      <button type="button" class="topbar-menu-btn" id="nav-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="app-sidebar">
+        <span class="topbar-menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
       <p class="topbar__week" id="topbar-week-label">${formatWeekLabel()}</p>
       <div class="topbar__actions">
         ${renderTopBarGamifyHtml()}
@@ -230,6 +241,7 @@ function initTopBar() {
   }
 
   topbar.innerHTML = renderTopBarHtml();
+  updateTopBarWeekLabel();
 }
 
 function setActiveNav() {
@@ -1380,8 +1392,11 @@ function renderAccountDropdownHtml(options = {}) {
     const emoji = profile?.avatarEmoji || user.avatarEmoji || "🎓";
     return `
       <div class="account-menu account-menu--${variant}" id="account-menu">
-        <button type="button" class="${triggerClass}" id="account-menu-trigger" aria-expanded="false" aria-haspopup="true">
-          <span class="account-menu__avatar">${escapeHtml(emoji)}</span>
+        <button type="button" class="${triggerClass}" id="account-menu-trigger" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+          ${variant === "topbar" ? `
+          <span class="account-menu__avatar account-menu__avatar--profile">${escapeHtml(emoji)}</span>
+          <span class="account-menu__avatar account-menu__avatar--icon" aria-hidden="true">👤</span>` : `
+          <span class="account-menu__avatar">${escapeHtml(emoji)}</span>`}
           <span class="account-menu__name">${escapeHtml(displayName)}</span>
           <span class="account-menu__chevron" aria-hidden="true">▾</span>
         </button>
@@ -1416,6 +1431,14 @@ function initAccountMenu() {
 
   trigger.addEventListener("click", (e) => {
     e.stopPropagation();
+    document.body.classList.remove("nav-open");
+    const navBackdrop = document.getElementById("nav-backdrop");
+    const menuBtn = document.getElementById("nav-menu-btn");
+    if (navBackdrop) navBackdrop.hidden = true;
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open menu");
+    }
     const open = panel.hidden;
     panel.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
@@ -1476,8 +1499,62 @@ function initScrollTop() {
   }, { passive: true });
 }
 
+function initMobileNav() {
+  const path = getCurrentPageName();
+  if (path === "login.html") return;
+
+  const header = document.querySelector("header.header");
+  const menuBtn = document.getElementById("nav-menu-btn");
+  if (!header || !menuBtn) return;
+
+  header.id = "app-sidebar";
+
+  let backdrop = document.getElementById("nav-backdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "nav-backdrop";
+    backdrop.className = "nav-backdrop";
+    backdrop.hidden = true;
+    document.body.appendChild(backdrop);
+  }
+
+  function closeNav() {
+    document.body.classList.remove("nav-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open menu");
+    backdrop.hidden = true;
+  }
+
+  function openNav() {
+    document.body.classList.add("nav-open");
+    menuBtn.setAttribute("aria-expanded", "true");
+    menuBtn.setAttribute("aria-label", "Close menu");
+    backdrop.hidden = false;
+  }
+
+  menuBtn.addEventListener("click", () => {
+    if (document.body.classList.contains("nav-open")) closeNav();
+    else openNav();
+  });
+
+  backdrop.addEventListener("click", closeNav);
+
+  header.querySelectorAll(".site-nav__link").forEach((link) => {
+    link.addEventListener("click", closeNav);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeNav();
+  });
+
+  window.matchMedia("(min-width: 769px)").addEventListener("change", (e) => {
+    if (e.matches) closeNav();
+  });
+}
+
 function initGlobalUI() {
   initTopBar();
+  initMobileNav();
   initAccountMenu();
   initThemeToggle();
   initScrollTop();
@@ -1517,6 +1594,8 @@ function initPageHeader() {
   const path = getCurrentPageName();
   const isLogin = path === "login.html";
   const isDashboard = path === "dashboard.html";
+
+  if (!isLogin) headerEl.id = "app-sidebar";
 
   headerEl.innerHTML = `
     <a href="${brandHref()}" class="brand">
